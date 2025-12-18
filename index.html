@@ -6,9 +6,9 @@
     <title>Ambivare Solutions - Attendance Management</title>
     
     <!-- External Libraries -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/12.7.0/firebase-auth-compat.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js"></script>
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
@@ -1225,17 +1225,18 @@
     <script>
         // Firebase Configuration and Initialization
         const firebaseConfig = {
-            apiKey: "AIzaSyDY2PWQvaoOB9wV7SN3bT5qjgxQvlU3bQw",
-            authDomain: "attendance-f96fe.firebaseapp.com",
-            projectId: "attendance-f96fe",
-            storageBucket: "attendance-f96fe.firebasestorage.app",
-            messagingSenderId: "98412865321",
-            appId: "1:98412865321:web:5a4a1fc7000045dcbe3938",
-            measurementId: "G-LC120JM5S9"
+            apiKey: "AIzaSyC2jWIdCA6VQMrZB8yanb3HQFzN9e6KXY0",
+            authDomain: "dazzlojewellers.firebaseapp.com",
+            projectId: "dazzlojewellers",
+            storageBucket: "dazzlojewellers.firebasestorage.app",
+            messagingSenderId: "334783357818",
+            appId: "1:334783357818:web:3009541b14699606fd2cc3",
+            measurementId: "G-288DC3S9LM"
         };
 
         // Initialize Firebase
-        firebase.initializeApp(firebaseConfig);
+        const app = firebase.initializeApp(firebaseConfig);
+        const analytics = firebase.analytics();
         const db = firebase.firestore();
         
         // Global Variables
@@ -1254,7 +1255,7 @@
             const savedSession = localStorage.getItem('attendanceSession');
             if (savedSession) {
                 const session = JSON.parse(savedSession);
-                if (session.userType === 'admin' && session.username === 'Siddhant' && session.id === '102005') {
+                if (session.userType === 'admin' && session.username === 'Admin' && session.id === 'AvantElevators@2025') {
                     loginAsAdmin(session.username, session.id);
                 } else if (session.userType === 'employee' && session.employeeId) {
                     loginAsEmployee(session.employeeId);
@@ -1323,7 +1324,7 @@
             const adminId = document.getElementById('adminId').value;
             
             // Hardcoded admin credentials
-            if (username === 'Siddhant' && adminId === '102005') {
+            if (username === 'Admin' && adminId === 'AvantElevators@2025') {
                 loginAsAdmin(username, adminId);
             } else {
                 showAlert('Invalid admin credentials!', 'error');
